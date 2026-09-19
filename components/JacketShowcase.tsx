@@ -11,15 +11,17 @@ interface JacketShowcaseProps {
   initialSinglePrice: number;
   initialBundlePrice: number;
   initialZonePrices: Record<number, number>;
+  initialIndex?: number;
 }
 
 // Using pure Yalidine data and pre-discounted Delivery Fees!
 const JacketShowcase: React.FC<JacketShowcaseProps> = ({ 
   initialSinglePrice, 
   initialBundlePrice, 
-  initialZonePrices 
+  initialZonePrices,
+  initialIndex = 0
 }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [selectedSize, setSelectedSize] = useState("L");
   const [selectedQuantity, setSelectedQuantity] = useState<1 | 2>(1);
   const [selectedWilaya, setSelectedWilaya] = useState("");
@@ -31,15 +33,33 @@ const JacketShowcase: React.FC<JacketShowcaseProps> = ({
   const abandonedLeadSent = useRef(false);
   const formNameRef = useRef("");
   const formPhoneRef = useRef("");
-  const { sendEvent } = useMetaEvents();
+  const jacket = jackets[currentIndex];
 
   // Dynamic prices from props (fetched on the server)
   const singlePrice = initialSinglePrice;
   const bundlePrice = initialBundlePrice;
   const zonePrices = initialZonePrices;
-
-  const jacket = jackets[currentIndex];
   
+  // Conditionally use specific Meta Pixel for the Nike Grey Ensemble
+  const customPixelId = jacket.id === 2 ? "1379990674345396" : undefined;
+  const { sendEvent } = useMetaEvents(undefined, customPixelId);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && customPixelId) {
+      const fbq = (window as any).fbq;
+      if (fbq) {
+        // Initialize the custom pixel just in case it wasn't
+        fbq('init', customPixelId);
+        fbq('trackSingle', customPixelId, 'PageView');
+        fbq('trackSingle', customPixelId, 'ViewContent', {
+          content_ids: [String(jacket.id)],
+          content_name: jacket.name,
+          content_type: 'product'
+        });
+      }
+    }
+  }, [customPixelId, jacket.id, jacket.name]);
+
   const communesForWilaya = selectedWilaya ? algeriaData.communes.filter((c: { wilaya_id: string; commune_name_latin: string; commune_id: number }) => c.wilaya_id.toString() === selectedWilaya) : [];
   const selectedWilayaObj = algeriaData.wilayas.find((w: { wilaya_id: string; wilaya_name_latin: string; zone: number }) => w.wilaya_id.toString() === selectedWilaya);
   const deliveryPrice = selectedWilayaObj ? (zonePrices[selectedWilayaObj.zone] ?? 900) : 0;
