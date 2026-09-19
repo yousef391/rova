@@ -46,7 +46,7 @@ const JacketShowcase: React.FC<JacketShowcaseProps> = ({
 
   useEffect(() => {
     if (typeof window !== "undefined" && customPixelId) {
-      const fbq = (window as any).fbq;
+      const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
       if (fbq) {
         // Initialize the custom pixel just in case it wasn't
         fbq('init', customPixelId);
