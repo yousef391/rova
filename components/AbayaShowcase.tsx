@@ -154,8 +154,7 @@ const AbayaShowcase: React.FC<AbayaShowcaseProps> = ({
     >
       {/* ────── HEADER (Desktop Only) ────── */}
       <header className="hidden lg:flex relative z-30 justify-between items-center px-10 py-8 shrink-0 w-full">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="Logo" className="h-20 w-auto object-contain brightness-0 opacity-80" />
+        <div className="w-20" /> {/* Spacer */}
         <div className="flex items-center bg-white/50 backdrop-blur-md rounded-full px-5 py-2.5 gap-3 border border-[#b5a898] shadow-xl shadow-[#2c2418]/10">
           <span className="text-2xl leading-none mt-[-2px]">🇩🇿</span>
           <span className="text-[#2c2418] font-black tracking-widest uppercase text-sm" style={{ fontFamily: "var(--font-dm)" }}>
@@ -169,12 +168,6 @@ const AbayaShowcase: React.FC<AbayaShowcaseProps> = ({
       {/* ────── MOBILE LAYOUT (ULTRA-PREMIUM) ────── */}
       <div className="flex flex-col lg:hidden flex-1 px-4 pt-3 pb-6 gap-4 overflow-y-auto no-scrollbar">
         
-        {/* Mobile Header */}
-        <div className="flex items-center justify-center w-full flex-shrink-0 py-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Logo" className="h-[4.5rem] w-auto object-contain brightness-0 opacity-80 scale-125" />
-        </div>
-
         {/* Product Image Box with Floating Badges */}
         <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-white/50 border border-[#b5a898]/60 shadow-[0_20px_50px_rgba(44,36,24,0.18)] flex-shrink-0 z-40">
           <AnimatePresence mode="wait">
